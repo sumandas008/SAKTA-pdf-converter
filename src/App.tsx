@@ -67,7 +67,9 @@ const createImage = (url: string): Promise<HTMLImageElement> =>
     const image = new Image();
     image.addEventListener('load', () => resolve(image));
     image.addEventListener('error', (error) => reject(error));
-    image.setAttribute('crossOrigin', 'anonymous');
+    if (!url.startsWith('data:') && !url.startsWith('blob:')) {
+      image.setAttribute('crossOrigin', 'anonymous');
+    }
     image.src = url;
   });
 
@@ -338,9 +340,11 @@ export default function App() {
   };
 
   const onFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
+    if (e.target.files && e.target.files.length > 0) {
       handleFiles(Array.from(e.target.files));
     }
+    // Reset value so re-selecting the exact same file fires the change event
+    e.target.value = '';
   };
 
   const handleFiles = async (newFiles: File[]) => {
@@ -544,7 +548,9 @@ export default function App() {
         }
       }
 
-      const finalName = pdfName.trim() ? pdfName.replace(/\.pdf$/i, '') : 'sakta-conversion';
+      const finalName = (pdfName && pdfName.trim())
+        ? pdfName.replace(/[<>:"/\\|?*\x00-\x1F]/g, '_').trim().replace(/\.pdf$/i, '')
+        : 'sakta-conversion';
       const pdfBlob = pdf.output('blob');
       
       // Clean up previous blob URL if any
@@ -695,7 +701,7 @@ export default function App() {
       {/* Hidden Render Area for Documents */}
       <div 
         ref={hiddenRenderRef} 
-        className="fixed -left-[9999px] top-0 pointer-events-none"
+        className="fixed left-0 top-0 -z-50 opacity-0 pointer-events-none w-[800px] overflow-hidden"
         aria-hidden="true"
       />
 
