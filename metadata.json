@@ -1,0 +1,7 @@
+{
+  "name": "Sakta",
+  "description": "Sakta is the ultimate free online tool to convert images (JPG, PNG, WEBP) and documents (DOCX, TXT, MD) to high-quality PDF. Secure, fast, and 100% private - all processing happens locally in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
