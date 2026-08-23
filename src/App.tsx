@@ -51,6 +51,7 @@ import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from '@/components/ui/dialog';
+import { Analytics } from '@vercel/analytics/react';
 
 interface ImageFile {
   id: string;
@@ -2074,6 +2075,8 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <Analytics />
     </div>
   );
 }
